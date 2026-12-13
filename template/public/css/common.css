@@ -1,0 +1,91 @@
+/* 공통 디자인 토큰 — 모든 페이지(마을·설명)가 이 파일을 먼저 불러온다.
+   값을 바꾸려면 여기서만 바꾼다. 페이지별 CSS는 이 변수를 가져다 쓴다. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Jua&display=swap");
+
+:root {
+  /* 글꼴 */
+  --font-display: "Jua", "Pretendard Variable", sans-serif;   /* 제목·이름표·버튼 */
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+
+  /* 땅·자연 */
+  --sky: #bfe6ff;
+  --grass-1: #8fd16f;
+  --grass-2: #74bd57;
+  --grass-edge: #4d8f3b;
+  --dirt: #d2ad72;
+  --dirt-dark: #a9844c;
+  --water: #6cc3e8;
+
+  /* 건물 재료 */
+  --wood: #a8733f;
+  --wood-dark: #70482a;
+  --stone: #d6d0c4;
+  --stone-dark: #9a9284;
+  --roof-red: #d65a4a;
+  --roof-blue: #4f7fd0;
+  --roof-green: #4fa36b;
+  --roof-purple: #8a63c9;
+
+  /* 강조 */
+  --gold: #f4c443;
+  --gold-dark: #c8941a;
+  --glow: rgba(255, 214, 92, 0.65);
+
+  /* UI 판넬 */
+  --ink: #2a2731;
+  --ink-soft: #5d5866;
+  --paper: #fffaf0;
+  --paper-2: #f5ecd9;
+  --line: #3b2f25;
+  --accent: #3f7be0;        /* 링크·버튼 */
+  --danger: #d9473c;        /* 편집 모드: 놓을 수 없음 */
+  --ok: #2f9e5b;            /* 편집 모드: 놓을 수 있음 */
+
+  /* 모양 */
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --shadow-chunky: 0 4px 0 rgba(0, 0, 0, 0.25);      /* 게임 버튼 느낌의 두꺼운 그림자 */
+  --shadow-soft: 0 8px 24px rgba(40, 30, 20, 0.15);
+
+  /* 간격 */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font-body); color: var(--ink); background: var(--paper); line-height: 1.6; }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+a { color: var(--accent); }
+
+/* 공용 버튼 */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  padding: var(--s3) var(--s5); border: 2px solid var(--line); border-radius: var(--radius-m);
+  background: var(--gold); color: var(--ink); font-family: var(--font-display); font-size: 18px;
+  text-decoration: none; cursor: pointer; box-shadow: var(--shadow-chunky);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.btn.secondary { background: var(--paper); }
+.btn[disabled], .btn.disabled { opacity: .5; pointer-events: none; }
+
+/* 아이콘 1차 색(지금은 쓰지 않는다. 새 그림에 쓸 수 있다) */
+:root {
+  --icon-purple: #8a4fd1;
+  --icon-purple-soft: #e3d4f6;
+  --icon-red: #e5485d;
+  --icon-yellow: #f2a93b;
+  --icon-yellow-soft: #fde6bd;
+  --icon-green: #43aa6b;
+  --icon-blue: #44a4e6;
+}
+
+/* 아이콘 · 모노 라인 (icons.js · icons.css) */
+:root {
+  --icon-ink: #2b2e35;        /* 선 */
+  --icon-ink-soft: #a9abb0;   /* 보조선 (격자·덜 중요한 신호) */
+  --icon-accent: #c8553d;     /* 포인트: 아이콘마다 '찾아낸 것/한 것' 하나에만 */
+}

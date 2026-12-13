@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-village",
+  "description": "내 경험으로 짓는 아이소메트릭 포트폴리오 마을 (Claude Code 플러그인)",
+  "owner": {
+    "name": "jbl2e",
+    "url": "https://github.com/jbl2e"
+  },
+  "plugins": [
+    {
+      "name": "portfolio-village",
+      "source": "./",
+      "description": "내 프로젝트 자료로 아이소메트릭 포트폴리오 마을을 짓는다. 단계마다 서브에이전트에 맡기고 메인이 검토하는 작업 방식과 마을 템플릿을 함께 준다.",
+      "version": "0.1.0"
+    }
+  ]
+}

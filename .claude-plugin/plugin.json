@@ -1,0 +1,23 @@
+{
+  "name": "portfolio-village",
+  "description": "Turn your own projects into an isometric portfolio village: each project becomes a building, each award a statue, and job tabs rearrange the village. Includes a step-by-step orchestrator skill, a building-drawing skill, and a docs-sync skill. 내 경험으로 짓는 아이소메트릭 포트폴리오 마을.",
+  "version": "0.1.0",
+  "author": {
+    "name": "jbl2e",
+    "url": "https://github.com/jbl2e"
+  },
+  "homepage": "https://github.com/jbl2e/portfolio-village",
+  "repository": "https://github.com/jbl2e/portfolio-village",
+  "license": "MIT",
+  "keywords": [
+    "portfolio",
+    "portfolio-village",
+    "isometric",
+    "svg",
+    "static-site",
+    "claude-code",
+    "claude-code-plugin",
+    "subagent",
+    "knowledge-base"
+  ]
+}

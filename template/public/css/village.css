@@ -1,0 +1,172 @@
+/* 마을 화면(index.html) 전용 스타일. 색·글꼴·모양은 common.css 변수를 쓴다.
+   새로 필요한 값은 아래 :root에만 두었다(보고서의 'common.css로 옮길 후보'). */
+:root {
+  --move-dur: 620ms;                                   /* 건물이 새 슬롯으로 옮겨 가는 시간 */
+  --move-ease: cubic-bezier(.45, .05, .25, 1);
+  --sky-deep: color-mix(in srgb, var(--sky), var(--accent) 14%);   /* 하늘 그라데이션 위쪽 */
+  --tip-width: 300px;                                  /* 이름표 최대 폭 */
+  /* 은은한 바둑판. --check 하나로 풀·흙·돌 무늬 세기를 함께 바꾼다(0% = 무늬 없음, 기본 50%) */
+  --check: 50%;
+  --grass-alt: color-mix(in srgb, var(--grass-1), var(--grass-2) var(--check));
+  --dirt-pad: color-mix(in srgb, var(--dirt), var(--paper) 28%);                        /* 건물 땅 */
+  --dirt-alt: color-mix(in srgb, var(--dirt-pad), var(--paper) calc(var(--check) * .44));
+  --stone-alt: color-mix(in srgb, var(--stone), var(--paper) calc(var(--check) * .7));
+  --tile-line: color-mix(in srgb, var(--paper), transparent 45%);                       /* 편집 중 격자선 */
+}
+
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 55%, color-mix(in srgb, var(--sky), white 35%) 100%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#village {
+  position: fixed; inset: 0; z-index: 0;
+  display: block; width: 100vw; height: 100vh; height: 100dvh;
+  overflow: visible; user-select: none; -webkit-user-select: none;
+}
+#village .clouds, #village .ground, #village .ground-live, #village .edit-under, #village .edit-over,
+#village .prop, #village .glow, #village .focus-ring, #village .rank-flag, #village .drag-shadow { pointer-events: none; }
+#village .prop.off { display: none; }
+
+/* 건물·간판·수상 장식물: 바깥 g는 칸 위치(transform), .hop은 옮길 때 깡충, .lift는 마우스를 올렸을 때 떠오름.
+   간판 판·이름표(.sign)는 맨 위 층에 따로 있어 건물과 같은 시간·같은 늦춤으로 함께 움직인다 */
+#village .bldg, #village .sign, #village .award { outline: none; transition: transform var(--move-dur) var(--move-ease); }
+#village .bldg, #village .sign, #village .award.is-link, #village .hall.is-link { cursor: pointer; }
+#village .lift, #village .hop { transition: transform .18s ease; }
+#village .bldg.is-hover .lift, #village .sign.is-hover .lift, #village .award.is-link.is-hover .lift { transform: translateY(-7px); }
+#village .hopping .hop { animation: hop var(--move-dur) var(--move-ease) both; }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-26px); } }
+
+/* 강조 구역 안 건물: 금빛 바닥과 깃발. 들어올 때는 도착할 즈음 켜지고, 나갈 때는 바로 꺼진다 */
+#village .bldg .glow, #village .bldg .rank-flag { opacity: 0; transition: opacity .35s ease; }
+#village .bldg.is-top .glow, #village .bldg.is-top .rank-flag { opacity: 1; transition-delay: .45s; }
+#village .focus-ring { opacity: 0; }
+#village .bldg:focus-visible .focus-ring { opacity: 1; }
+
+/* 상시 이름표: paper 알약 + 얇은 line 테. 강조 구역 안 건물은 테가 금색 */
+#village .name-tag-pill { fill: var(--paper); stroke: var(--line); stroke-width: 1.3; transition: stroke .35s ease; }
+#village .name-tag-shadow { fill: var(--line); opacity: .16; }
+#village .name-tag-text { font-family: var(--font-display); font-size: 14px; fill: var(--ink); letter-spacing: -.01em; }
+#village .sign.is-top .name-tag-pill { stroke: var(--gold-dark); stroke-width: 2.4; transition-delay: .45s; }
+#village.tags-off .name-tag { visibility: hidden; }
+
+#village .award { outline: none; }
+#village .award.is-link { cursor: pointer; }
+#village .award.is-link:focus-visible .b-art { filter: drop-shadow(0 0 4px var(--accent)); }
+/* 회관: data.js HOME.href가 있으면 링크. 키보드 초점은 장식물과 같은 accent 빛 */
+#village .hall { outline: none; }
+#village .hall:focus-visible .b-art { filter: drop-shadow(0 0 4px var(--accent)); }
+
+/* 가벼운 움직임: 구름과 깃발 */
+#village .cloud { animation: drift var(--dur) linear infinite; animation-delay: var(--delay); }
+@keyframes drift { from { transform: translateX(-1150px); } to { transform: translateX(1150px); } }
+.flag-cloth { transform-box: fill-box; transform-origin: 0% 50%; animation: flag-wave 1.5s ease-in-out infinite alternate; }
+@keyframes flag-wave { from { transform: skewY(0deg) scaleX(1); } to { transform: skewY(7deg) scaleX(.84); } }
+
+@media (prefers-reduced-motion: reduce) {
+  #village .bldg, #village .sign, #village .award, #village .lift, #village .hop, #village .bldg .glow, #village .bldg .rank-flag { transition: none !important; }
+  #village .hopping .hop, #village .cloud, .flag-cloth { animation: none !important; }
+}
+
+/* ── 편집 모드(?edit일 때만 보인다) ── */
+#village .edit-under, #village .edit-over { display: none; }
+body.editing #village .edit-under, body.editing #village .edit-over { display: inline; }
+body.editing #village { touch-action: none; }
+body.editing #village .bldg, body.editing #village .sign, body.editing #village .award { cursor: grab; }
+body.editing #village .hall { cursor: default; }   /* 회관은 옮길 수 없고 편집 중에는 눌러도 가지 않는다 */
+#village .dragging, #village .dragging .glow, #village .dragging .rank-flag, #village .dragging .name-tag-pill { transition: none !important; }
+#village .dragging, #village .dragging * { cursor: grabbing !important; }
+#village .dragging .hop { transform: translateY(-24px); }
+#village .drag-shadow { fill: var(--line); opacity: 0; }
+#village .dragging .drag-shadow { opacity: .16; }
+#village .chip-text { font-family: var(--font-display); font-size: 14px; fill: var(--paper); }
+#village .zone-text { font-family: var(--font-display); font-size: 13px; fill: var(--gold-dark); }
+[hidden] { display: none !important; }
+
+.edit-open { position: fixed; right: 16px; bottom: 16px; z-index: 6; gap: 6px; padding: 8px 16px 7px; font-size: 17px; }
+.edit-bar {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 6;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 7px; width: max-content; max-width: calc(100vw - 20px);
+  background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow-chunky);
+}
+.edit-bar .btn { padding: 8px 16px 7px; font-size: 17px; gap: 6px; border-radius: var(--radius-m); }
+.edit-open svg, .edit-bar .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.edit-mode { position: relative; display: flex; flex-direction: column; padding: 0 8px 0 26px; line-height: 1.2; }
+.edit-mode b { font-family: var(--font-display); font-weight: 400; font-size: 17px; color: var(--ink); }
+.edit-mode small { font-size: 12px; color: var(--ink-soft); }
+.edit-dot { position: absolute; left: 6px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--ok); border: 2px solid var(--line); }
+.edit-sep { width: 2px; align-self: stretch; margin: 4px 2px; background: var(--paper-2); border-radius: 2px; }
+body.editing .tabs { opacity: .5; filter: saturate(.6); }
+.tabs button:disabled { cursor: not-allowed; }
+.tabs button:disabled:hover { background: transparent; color: var(--ink-soft); }
+.edit-toast {
+  position: fixed; left: 50%; bottom: 92px; z-index: 7; transform: translate(-50%, 6px);
+  padding: 8px 16px 9px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px;
+  opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+}
+.edit-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.edit-export {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 8;
+  display: flex; flex-direction: column; gap: 10px; width: min(560px, calc(100vw - 24px)); padding: 16px;
+  background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow-chunky);
+}
+.edit-export p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+.edit-export textarea {
+  height: 320px; padding: 10px; resize: vertical; font: 12.5px/1.45 ui-monospace, Menlo, monospace; color: var(--ink);
+  background: var(--paper-2); border: 1.5px solid var(--line); border-radius: var(--radius-s);
+}
+.edit-export .btn { align-self: flex-end; padding: 7px 18px 6px; font-size: 16px; }
+
+/* 제목 */
+.village-title {
+  position: fixed; top: 14px; left: 16px; z-index: 5;
+  padding: 10px 16px 9px; max-width: calc(100vw - 32px);
+  background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius-m);
+  box-shadow: var(--shadow-chunky);
+}
+.village-title h1 { margin: 0; font-size: 24px; line-height: 1.2; }
+.village-title p { margin: 2px 0 0; font-size: 13px; color: var(--ink-soft); line-height: 1.4; }
+
+/* 직무 탭 */
+.tabs {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 5;
+  display: flex; gap: 4px; padding: 5px; max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none;
+  background: var(--paper); border: 2px solid var(--line); border-radius: 999px; box-shadow: var(--shadow-chunky);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: none; padding: 7px 15px; border: 2px solid transparent; border-radius: 999px;
+  background: transparent; color: var(--ink-soft); font-family: var(--font-display); font-size: 16px; line-height: 1.2;
+  cursor: pointer; transition: background .15s ease, color .15s ease;
+}
+.tabs button:hover { background: var(--paper-2); color: var(--ink); }
+.tabs button[aria-pressed="true"] { background: var(--gold); color: var(--ink); border-color: var(--line); box-shadow: 0 2px 0 rgba(0, 0, 0, .22); }
+.tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+/* 이름표 */
+.tip {
+  position: fixed; z-index: 10; left: 0; top: 0; width: max-content; max-width: var(--tip-width);
+  padding: 10px 14px 11px; pointer-events: none;
+  background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius-m); box-shadow: var(--shadow-chunky);
+  opacity: 0; transform: translate(-50%, -100%) translateY(4px); transition: opacity .14s ease, transform .14s ease;
+}
+.tip.below { transform: translate(-50%, 0) translateY(-4px); }
+.tip.show { opacity: 1; transform: translate(-50%, -100%); }
+.tip.below.show { transform: translate(-50%, 0); }
+.tip-name { font-family: var(--font-display); font-size: 18px; line-height: 1.3; word-break: keep-all; }
+.tip-text { margin-top: 3px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+.tip-badge {
+  display: inline-block; margin-left: 8px; padding: 1px 9px 2px; vertical-align: 2px;
+  font-family: var(--font-body); font-size: 12px; font-weight: 700;
+  color: var(--paper); background: var(--accent); border-radius: 999px;
+}
+
+/* 좁은 화면: 제목과 탭을 위아래로 쌓는다 */
+@media (max-width: 900px) {
+  .village-title { top: 10px; left: 10px; padding: 7px 12px; }
+  .village-title h1 { font-size: 19px; }
+  .village-title p { font-size: 12px; }
+  .tabs { top: 68px; left: 10px; transform: none; max-width: calc(100vw - 20px); }
+  .tabs button { font-size: 14px; padding: 6px 12px; }
+}

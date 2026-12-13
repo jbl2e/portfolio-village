@@ -1,0 +1,6 @@
+dev-server.mjs
+.env*
+CLAUDE.md
+.claude
+docs
+scripts

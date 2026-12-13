@@ -1,0 +1,20 @@
+/* 간판 아이콘 (icons.js가 그린 <g class="ic">) — '모노 라인'.
+   색은 common.css의 --icon-ink · --icon-ink-soft · --icon-accent와 --paper만 쓴다.
+   기본: 잉크색 선 2.5(64 격자), 각진 끝. 포인트색(ic-acc · ic-fill-acc · ic-tint)은 아이콘마다 '찾아낸 것/한 것' 하나에만 쓴다. */
+.ic { fill: none; stroke: var(--icon-ink); stroke-width: 2.5; stroke-linecap: square; stroke-linejoin: miter; }
+
+/* 선 색 */
+.ic .ic-soft { stroke: var(--icon-ink-soft); }   /* 보조선 */
+.ic .ic-acc  { stroke: var(--icon-accent); }     /* 포인트 */
+
+/* 선 모양 */
+.ic .ic-thin  { stroke-width: 1.5; }
+.ic .ic-dash  { stroke-dasharray: 3 2.5; stroke-linecap: butt; }
+.ic .ic-round { stroke-linecap: round; stroke-linejoin: round; }
+
+/* 면 */
+.ic .ic-paper    { fill: var(--paper); }                  /* 뒤의 선을 가리는 종이색 면 (테두리 선은 그대로) */
+.ic .ic-ko       { fill: var(--paper); stroke: none; }    /* 채운 면 안을 비우는 종이색 (선 없음) */
+.ic .ic-fill     { fill: var(--icon-ink); stroke: none; }
+.ic .ic-fill-acc { fill: var(--icon-accent); stroke: none; }
+.ic .ic-tint     { fill: var(--icon-accent); fill-opacity: .12; }   /* 포인트 구역의 옅은 바탕 */
