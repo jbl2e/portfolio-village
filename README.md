@@ -1,5 +1,9 @@
+# Portfolio Village — 내 경험으로 짓는 아이소메트릭 포트폴리오 마을
+
+[English](README_EN.md) | **한국어**
+
 <p align="center">
-  <img src="assets/preview-1920.png" alt="템플릿의 예시 마을 (가상 인물)" width="800">
+  <img src="assets/preview-1920.png" alt="템플릿의 예시 마을 (가상 인물)" width="640">
   <br>
   <sub>템플릿에 들어 있는 예시 마을 (가상 인물 · 프로젝트 6개 · 수상 2개)</sub>
 </p>
@@ -15,11 +19,7 @@
   <img src="https://img.shields.io/badge/Claude_Code-Plugin-purple.svg" alt="Claude Code Plugin">
 </p>
 
-# Portfolio Village — 내 경험으로 짓는 아이소메트릭 포트폴리오 마을
-
-[English](README_EN.md) | **한국어**
-
-> **"포트폴리오 마을 만들어줘"** 한 마디로, 내 프로젝트 자료가 건물이 되고 수상이 동상이 되는 아이소메트릭 포트폴리오 마을을 짓습니다.
+> **자소서로 짓는 포트폴리오.** 내 프로젝트가 담긴 자기소개서를 넣으면, 프로젝트마다 건물이 서고 수상은 동상이 되는 아이소메트릭 포트폴리오 마을이 됩니다. 그다음엔 플러그인의 스킬과 훅으로, 방문자가 프로젝트를 직접 체험해 보는 페이지까지 에이전트와 함께 만들어 갈 수 있습니다. 시작은 **"포트폴리오 마을 만들어줘"** 한 마디.
 
 > ver 0.1.0 (prototype)
 

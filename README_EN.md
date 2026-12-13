@@ -1,5 +1,9 @@
+# Portfolio Village — an isometric portfolio village built from your own experience
+
+**English** | [한국어](README.md)
+
 <p align="center">
-  <img src="assets/preview-1920.png" alt="Example village in the template (fictional person)" width="800">
+  <img src="assets/preview-1920.png" alt="Example village in the template (fictional person)" width="640">
   <br>
   <sub>The example village in the template (fictional person · 6 projects · 2 awards). UI text is Korean for now.</sub>
 </p>
@@ -15,11 +19,7 @@
   <img src="https://img.shields.io/badge/Claude_Code-Plugin-purple.svg" alt="Claude Code Plugin">
 </p>
 
-# Portfolio Village — an isometric portfolio village built from your own experience
-
-**English** | [한국어](README.md)
-
-> Say **"build my portfolio village"** and your project notes become buildings, your awards become statues, in an isometric village that is your portfolio.
+> **A portfolio built from your cover letters.** Feed in the cover letters / personal statements (자기소개서) that describe your projects, and they become an isometric portfolio village: a building for every project, a statue for every award. From there, with this plugin's skills and hooks, you can go on to build pages where visitors try your projects hands-on, together with an agent. It all starts with one line: **"build my portfolio village"** (or **"포트폴리오 마을 만들어줘"**).
 
 > ver 0.1.0 (prototype)
 
